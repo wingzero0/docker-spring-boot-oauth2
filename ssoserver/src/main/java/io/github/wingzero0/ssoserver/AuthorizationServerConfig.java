@@ -71,6 +71,7 @@ public class AuthorizationServerConfig {
 								authorizationEndpoint -> authorizationEndpoint.consentPage(CUSTOM_CONSENT_PAGE_URI))
 						.oidc(Customizer.withDefaults())); // Enable OpenID Connect 1.0
 		http
+				.authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
 				.exceptionHandling(exceptions -> exceptions
 						.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login")))
 				.oauth2ResourceServer(oauth2ResourceServer -> oauth2ResourceServer.jwt(Customizer.withDefaults()));
@@ -92,7 +93,9 @@ public class AuthorizationServerConfig {
 					.authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
 					.authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
 					.redirectUri("http://127.0.0.1:8080/login/oauth2/code/messaging-client-oidc")
+					.redirectUri("http://localhost:8080/login/oauth2/code/messaging-client-oidc")
 					.redirectUri("http://127.0.0.1:8080/testMessageScope")
+					.redirectUri("http://localhost:8080/testMessageScope")
 					.scope(OidcScopes.OPENID)
 					.scope(OidcScopes.PROFILE)
 					.scope("message.read")

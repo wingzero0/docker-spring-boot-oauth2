@@ -40,6 +40,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(authorizeRequests -> {
             authorizeRequests.requestMatchers("/vendor/**", "/js/**", "/css/**").permitAll();
             authorizeRequests.requestMatchers("/api/version").permitAll();
+            authorizeRequests.requestMatchers("/error").permitAll();
             authorizeRequests.anyRequest().authenticated();
         }).formLogin(formLogin -> {
             formLogin.loginPage("/login").failureUrl("/login-error").permitAll();
